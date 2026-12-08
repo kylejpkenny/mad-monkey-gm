@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kampot Content Deck</title>
+<meta name="claude:search" content="A portrait, phone-first swipe deck for a social media team in Kampot, Cambodia. It opens with a short content brief and rules, then 160 video ideas, one per card, each with on-screen text, how to shoot it on an iPhone, a post caption with a copy button, and a tick to mark it done, which moves it to the back of the deck. It looks like a stack of vertical story cards in bold condensed type on green.">
+<link rel="icon" href="photos/mad-monkey-face.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap">
+<style>
+/* VOICE everyday team handbook, loud but simple
+   IDEA a stack of vertical Story cards you swipe on your phone
+   PICTURE each card is the picture: big Anton title, on-screen text shown as a video overlay
+   COLOUR Mad Monkey green ground, near-black ink, white cards, lime accent
+   TYPE Anton display + Inter text
+   LAYOUT one portrait card per screen on phone; centred portrait card with arrows on desktop */
+:root{color-scheme:light dark;--bg:light-dark(#1d6b45,#0c2a1c);--card:light-dark(#fbfaf5,#14231b);--ink:light-dark(#121611,#eef2ea);--soft:light-dark(#4b554d,#a9b8ad);--green:light-dark(#1d6b45,#3fb57a);--lime:#c8f04a;--line:light-dark(#dfe3da,#29402f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+.d{font-family:Anton,Impact,"Arial Narrow Bold",sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.02;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+.app{height:100%;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:8px;padding:8px max(12px,env(safe-area-inset-left,0px)) 6px;color:#fff;flex:none}
+.bar .d{font-size:18px;margin-right:auto;white-space:nowrap}
+.bar .mm{height:30px;width:auto;flex:none;filter:drop-shadow(0 0 2px rgba(255,255,255,.5))}
+.bar select{font:600 14px Inter,sans-serif;height:36px;border-radius:10px;border:0;padding:0 8px;background:rgba(255,255,255,.16);color:#fff;max-width:42vw}
+.bar select option{color:#111}
+.count{font:600 13px Inter,sans-serif;white-space:nowrap;opacity:.9}
+.deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slot{flex:0 0 100%;scroll-snap-align:center;display:flex;justify-content:center;align-items:stretch;padding:2px 12px 12px}
+.card{width:100%;max-width:420px;max-height:760px;background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.top{background:var(--green);color:#fff;padding:14px 16px 12px;flex:none}
+.tag{display:inline-block;font:700 12px Inter,sans-serif;background:var(--lime);color:#13200f;border-radius:999px;padding:2px 9px;margin-bottom:6px}
+.top h2{margin:0;font-size:clamp(24px,7vw,30px)}
+.body{padding:12px 16px 14px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:10px}
+.lbl{font:700 12px Inter,sans-serif;color:var(--soft);margin:0 0 3px}
+.screen{background:#141914;border-radius:12px;padding:12px;text-align:center;color:#fff;font-size:clamp(20px,6vw,24px);text-shadow:0 2px 0 #000}
+.how{margin:0;font-size:15px;line-height:1.4}
+.cap{background:color-mix(in srgb,var(--green) 9%,var(--card));border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:14px;line-height:1.4}
+.sig{display:block;margin-top:4px;font-size:12px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acts{display:flex;gap:8px;margin-top:auto}
+.copy,.tick{flex:1;height:44px;padding:0 10px;border-radius:12px;border:0;background:var(--green);color:#fff;font:700 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.tick{background:var(--lime);color:#13200f}
+.copy:focus-visible,.nav button:focus-visible,.bar select:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.tick:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.copy.ok{background:#13200f;color:var(--lime)}
+.card.done .top{background:#55655a}
+.card.done .tag{background:#fff}
+.card.done .tick{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.body ul{margin:0;padding-left:18px;display:grid;gap:8px;font-size:16px;line-height:1.4}
+.body p{margin:0;font-size:16px;line-height:1.4}
+.big{font-size:19px;font-weight:700}
+.cover .top{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 20px}
+.cover .tag,.sec .tag{align-self:flex-start}
+.cover h1{margin:0;font-size:clamp(44px,13vw,64px)}
+.cover .sub{font:600 16px Inter,sans-serif;margin:10px 0 0;opacity:.95}
+.sec .top{flex:1;display:flex;flex-direction:column;justify-content:center;background:#13200f}
+.sec h2{font-size:clamp(44px,13vw,60px);color:var(--lime)}
+.sec .top p{font:600 16px Inter,sans-serif;margin:10px 0 0;color:#e8efe2}
+.nav{display:flex;justify-content:center;gap:12px;padding:0 16px 12px;flex:none}
+.nav button{height:44px;min-width:110px;border-radius:12px;border:0;background:rgba(255,255,255,.16);color:#fff;font:700 15px Inter,sans-serif;cursor:pointer}
+@media(max-width:600px){.nav{display:none}.slot{padding:2px 10px 10px}}
+@media(max-height:620px){.screen{padding:9px;font-size:19px}.how{font-size:14px}.cap{font-size:13px}.top h2{font-size:22px}}
+</style>
+<div class="app">
+  <div class="bar">
+    <img class="mm" src="photos/mad-monkey-face.png" alt="Mad Monkey">
+    <span class="d">Kampot content</span>
+    <select id="jump" aria-label="Jump to section"></select>
+    <span class="count" id="count">1 / 1</span>
+  </div>
+  <div class="deck" id="deck" tabindex="0" aria-label="Content cards, swipe sideways"></div>
+  <div class="nav"><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button></div>
+</div>
+<script>
+{
+const SIGN="You can experience it all at Mad Monkey Kampot 📍\n#Kampot #Travel #Cambodia #ALLIN\nBook in bio.";
+
+const BRIEF=[
+ {t:"Who it's for",h:`<p class="big">Young travellers, Western or Cambodian.</p><p>Backpacking, a weekend away from Phnom Penh, or working from anywhere. They all love good vibes.</p>`},
+ {t:"Show 3 things",h:`<ul><li><b>A sick stay:</b> river, food, bar.</li><li><b>An amazing location:</b> Bokor, pepper farms, waterfalls, town.</li><li><b>The vibes:</b> people having fun together.</li></ul>`},
+ {t:"Post every day",h:`<p class="big">No exceptions.</p><p>Busy day? A 15-second sunset Story is enough.</p>`},
+ {t:"The rules",h:`<ul><li>Keep it simple. One idea per video.</li><li>Captions punchy. One short line.</li><li>Text big, clear, away from faces and screen edges.</li><li>Fun first. Not an advert.</li></ul>`},
+ {t:"More rules",h:`<ul><li>Say "stay", never "hostel".</li><li>Don't be too literal. Not really their first ice bath? Doesn't matter.</li><li>Prices and offers must be right.</li></ul>`},
+ {t:"The caption",h:`<p>Copy it from each card: one line about the video, then this sign-off:</p><div class="cap">You can experience it all at Mad Monkey Kampot 📍<br>#Kampot #Travel #Cambodia #ALLIN<br>Book in bio.</div>`},
+ {t:"Reuse and remix",h:`<ul><li>Same clips + new caption + new sound = a new post.</li><li>Keep good clips in one shared album.</li><li>Repost an edit 2 to 3 weeks later with a new caption. The algorithm doesn't care.</li></ul>`},
+ {t:"Shoot and edit",h:`<ul><li><b>Anton / Impact for on-screen text.</b> Easy in CapCut and Instagram Edits.</li><li>Vertical, always. Wipe the lens.</li><li>Tap and hold to lock focus.</li><li>Shoot at sunrise or sunset light.</li><li>Clips 1 to 3 seconds.</li></ul>`},
+ {t:"Don'ts",h:`<ul><li>No guest faces without asking.</li><li>No construction or closed facilities (pool, gym, sauna, ice bath, DJ) until the GM says go.</li><li>No unchecked prices.</li></ul>`},
+ {t:"How to use",h:`<p class="big">Swipe. Easiest ideas first.</p><p>Posted it? Tap <b>Done</b> and it moves to the back. Ticks save on your phone.</p>`}
+];
+
+const SECTIONS=[
+ {from:1,t:"Easy",p:"On site, a few minutes, nobody else needed."},
+ {from:51,t:"Medium",p:"Needs people, a trip into town, or a trend-style edit. Remixes live here too."},
+ {from:137,t:"Day trips",p:"Shoot these when you're out on Bokor, the pepper farm, waterfalls and caves."},
+ {from:152,t:"When live",p:"Facilities that aren't open yet. Wait for the GM's go-ahead."}
+];
+
+// [idea, on-screen text, how to shoot it, caption description]
+const IDEAS=[
+["River sounds","Volume up.","15 seconds of water, birds and boats. Phone still, nobody talking.","The sound of the Kampot River in the morning: water, birds and passing boats in southern Cambodia."],
+["Bokor morning view","Good morning, Bokor.","Static shot of the mountain each morning. Add the weather as text.","Morning view of Bokor Mountain from the riverside in Kampot, Cambodia."],
+["Hammock by the water","Current status.","Wide shot of someone in a hammock or napping by the river. Ask first.","Slow afternoons in a hammock on the Kampot River, one of Cambodia's most relaxed towns."],
+["River at night","Kampot after dark.","Prop the phone and take a Night mode photo of the lights on the water.","The Kampot River lit up after dark, a calm night in southern Cambodia."],
+["Pillow POV","Your view tonight.","Lie on the bed and film looking out to the window or river.","The view from bed at our riverside stay in Kampot, Cambodia."],
+["Lights out","Night, Kampot.","Curtain closed, light off, screen goes dark. 3 seconds.","Lights out after a full day on the river in Kampot, Cambodia."],
+["Fish of the day","Today's catch.","Photo of today's fish dish. Post every day.","Fresh fish of the day with Kampot pepper and local herbs, served by the river."],
+["Matcha pour","Matcha by the river.","Slow-mo of matcha poured over milk.","Iced matcha by the river in Kampot, Cambodia. Coffee with a view."],
+["Tonight's plan","Tonight's plan.","Photo of tonight's event board with the start time. Post every day.","What's on tonight by the river in Kampot, Cambodia. Something happening every night."],
+["Quiz winners","Big brains.","Photo of tonight's winners with the prize. Tag them.","Quiz night winners at our riverside bar in Kampot, Cambodia."],
+["Straight to the river","Bags down. River first.","Walk from the entrance straight to the water in one slow take, phone at chest height.","Arriving in Kampot, Cambodia and heading straight for the riverbank."],
+["\"This is check-in\"","This is check-in.","Slowly pan from the front desk to the river. Put the caption on screen.","Check-in with a river view in Kampot, Cambodia."],
+["Welcome drink by the water","First drink in Kampot.","Slow-mo pour, then hold it up against the river.","First drink by the Kampot River after the trip down from Phnom Penh."],
+["Dropped my bags and...","Dropped my bags and never looked back.","Bags hit the bed, hard cut to a kayak pushing off.","From check-in to kayaking on the Kampot River in under an hour."],
+["Bus window to river","Window seat paid off.","Film out the bus window on the way in, hard cut to the river.","The journey into Kampot, Cambodia, from bus window to riverside."],
+["Day 1 plan","Day 1 plan: nothing.","Caption on screen over a hammock or river shot. Hold 3 seconds.","Day one in Kampot, Cambodia: hammock, river, nothing else."],
+["Sunrise timelapse","5:30am was worth it.","Prop the phone facing the river at 5:30am. Timelapse mode, leave it 20 mins.","Sunrise timelapse over the Kampot River in southern Cambodia."],
+["Sunset timelapse","Every. Single. Night.","Same spot, start 30 mins before sunset. Timelapse mode, don't touch the phone.","Sunset timelapse over the Kampot River and Bokor Mountain, Cambodia."],
+["Kayaks launching","Who's coming?","Wide shot from above as a group pushes off. 10 seconds.","Kayaking on the Kampot River, one of the best things to do in Kampot, Cambodia."],
+["Fishing boats at golden hour","Kampot slows you down.","Local boats passing in the last hour of light. Natural sound, no music.","Local fishing boats on the Kampot River at golden hour, Cambodia."],
+["Sunset beers","Cheers to this.","Group clinking bottles with the sun behind. Tap and hold on the sky to lock exposure.","Sunset drinks with new friends on the Kampot River, Cambodia."],
+["Rain on the river","Rain? Still a vibe.","Slow-mo of rain hitting the water, shot from under cover.","Rainy season on the Kampot River in Cambodia, best watched from a hammock."],
+["Golden hour walk","Main character energy.","Film someone walking along the river at golden hour, from behind. Ask first.","Golden hour along River Road in Kampot, Cambodia."],
+["Friends on the water's edge","Found my people.","Group sitting on the edge of the water, legs dangling, laughing.","Meeting people from all over the world on the banks of the Kampot River."],
+["Slow morning","No alarms. No rush.","3 clips: coffee, book, river.","A slow morning in Kampot, Cambodia: coffee, a book and the river."],
+["Squad walk","Where to tonight?","Film a group walking along River Road at dusk, from behind.","Heading out along River Road at dusk in Kampot, Cambodia."],
+["Kampot pepper crack","Kampot pepper. Enough said.","Slow-mo close-up of fresh pepper cracked over a dish.","Fresh Kampot pepper, the famous pepper grown just outside Kampot, Cambodia."],
+["Breakfast from above","Breakfast sorted.","Phone held directly overhead, film hands reaching in.","Breakfast by the river in Kampot, Cambodia."],
+["Latte art attempt","Rate the latte art out of 10.","Film the barista's latte art. Post it whether it works or fails.","Latte art at our riverside coffee shop in Kampot, Cambodia."],
+["Kampot salt","Salt from just down the road.","Close-up of sea salt going on a dish.","Kampot sea salt from the salt fields outside town, on the plate by the river."],
+["Shake line-up","Pick one.","Line up every fruit shake on the bar. Slow pan left to right.","Fresh fruit shakes at the bar on the Kampot River, Cambodia."],
+["Set-up timelapse","Getting ready for tonight.","Timelapse of tonight's riverside set-up from one fixed spot.","Setting up for a night by the river in Kampot, Cambodia."],
+["Empty to full","6pm vs 10pm.","Same spot at 6pm and 10pm. Cut between them.","From quiet sunset to busy bar: a night on the Kampot River, Cambodia."],
+["Beer pong final cup","Last cup. Who won?","Film the final cup and the reaction.","Beer pong final at our riverside bar in Kampot, Cambodia."],
+["Daily meet up","Came alone. Not anymore.","Film the meet up from above as the group gathers.","The daily meet up in Kampot, Cambodia: the easiest way to meet other travellers."],
+["Midnight shuttle","Town? Let's go.","Film the group jumping on the shuttle to town.","The midnight shuttle from the river into Kampot town, Cambodia."],
+["Bartender trick","Show off.","Ask a bartender for their best pour or flip. Slow-mo.","Bartender skills at our riverside bar in Kampot, Cambodia."],
+["Games night","Jenga gets serious here.","Close-ups of the tower. Catch the moment it falls.","Games night by the river in Kampot, Cambodia."],
+["Tuk-tuk arrival POV","Kampot, we made it.","Film from the back of the tuk-tuk as it rolls down River Road and pulls up by the water. One take, trending sound.","Arriving by tuk-tuk on River Road, Kampot, Cambodia."],
+["Cocktail in 3 moves","Sunset in a glass.","One cocktail made in 3 clips. Finish on a cheers.","A sunset cocktail by the Kampot River, Cambodia."],
+["Pepper on everything","Kampot rule: pepper on everything.","Pepper going on 4 different things, fast cuts.","Kampot pepper on everything, the local way to eat in Kampot, Cambodia."],
+["Rate the dish","Honest review. Go.","Film someone's first bite and their score out of 10.","Rating the food at our riverside restaurant in Kampot, Cambodia."],
+["Fruit run","Fruit run.","Close-ups at a fruit stall in town.","Fresh tropical fruit from a market stall in Kampot town, Cambodia."],
+["We ordered everything","We ordered everything.","Each dish landing on the table one by one. Fast cuts.","Ordering the whole menu by the river in Kampot, Cambodia."],
+["Sunset to night","Sunset to night in 15 seconds.","One clip every 15 mins from 5pm to 8pm, same spot. Cut to music.","Sunset to night in 15 seconds on the Kampot River, Cambodia."],
+["Last Saturday teaser","Last Saturday. You in?","Film the set-up for the monthly Last Saturday weekend. Post the week before.","Last Saturday weekend on the river in Kampot, Cambodia. Every month."],
+["First impression in 3 words","Kampot in 3 words. Go.","Ask 5 people who just arrived for 3 words each. Cut fast.","First impressions of Kampot, Cambodia, in three words."],
+["Phnom Penh to Kampot in 15 seconds","PP to Kampot. Easy.","2-second clips at each stage: bus, tuk-tuk, river. Stitch in order.","Getting from Phnom Penh to Kampot, Cambodia, in 15 seconds."],
+["Kayak POV","Paddle first, plans later.","Phone in a waterproof pouch. Paddle out, then turn back to the view.","Kayaking the Kampot River, Cambodia, from the paddler's seat."],
+["15-second dish","Made in 15 seconds. Eaten in 5.","Chef makes one dish in 5 clips: raw, chop, pan, plate, serve.","A dish made with Kampot pepper and local produce, cooked in 15 seconds."],
+["Tonight's crew","Tonight's crew.","One group shot every evening by the river. Tag everyone.","Tonight's crew by the river in Kampot, Cambodia."],
+["River mood Story","Monday mood.","Repost your Fishing boats or River sounds clip as a Story. Takes 30 seconds.","Monday on the Kampot River, Cambodia."],
+["Wake up on the river","Wake up on the river, not near it.","In a River Room, film opening the door onto the water first thing. One take.","Waking up in a River Room on the water in Kampot, Cambodia."],
+["River Room reveal","Room with a river.","Open the door, walk to the balcony, end on the view. One slow take.","River Room with a balcony over the water in Kampot, Cambodia."],
+["Crab day","Crab season.","Kep crab landing on the table.","Fresh Kep crab, a must-eat on any trip to Kampot and Kep, Cambodia."],
+["Goodbye hugs","Not ready to leave.","Film a group saying goodbye at departure. Ask first.","Saying goodbye to new friends after a stay in Kampot, Cambodia."],
+["Khmer word of the day","Learn one word today.","A team member teaches one useful Khmer word. Subtitles on.","Learn a Khmer word before your trip to Cambodia."],
+["Durian roundabout","Yes, it's a durian.","Film the durian roundabout from a tuk-tuk going round it.","Kampot's famous durian roundabout, Cambodia."],
+["Next stop, the islands","Kampot first. Then the islands.","Film someone heading off to Koh Rong with their bag.","Kampot to Koh Rong: the classic southern Cambodia route."],
+["POV: one night","POV: you planned one night.","Caption on screen over river footage. Trending sound.","Planned one night in Kampot, Cambodia. Stayed longer."],
+["This week's office","This week's office.","Close-up of the laptop, then slowly pull back to reveal the river and mountain.","Working remotely from the riverside in Kampot, Cambodia."],
+["Monday meetings","Monday meetings hit different.","Laptop mid-call, river behind, iced coffee in hand.","Remote work with a river view in Kampot, Cambodia."],
+["Sorry I missed your call","Sorry I missed your call.","Phone buzzing on the table. Pan up to the group laughing on the river.","Too busy on the Kampot River to answer the phone."],
+["Your sign","This is your sign.","Caption on screen over your best river shot.","Your sign to visit Kampot, Cambodia."],
+["Silent review","Silent review.","Someone reviews their trip with no words: faces and thumbs only.","A silent review of a trip to Kampot, Cambodia."],
+["Same sunset, new caption","Kampot sunsets, every night.","Reuse your Sunset timelapse. Same edit, new caption, new trending sound.","Another sunset over the Kampot River and Bokor Mountain, Cambodia."],
+["Same sunset, POV","POV: this is your Tuesday.","Reuse the Sunset timelapse again. Swap the caption and the sound. Nothing else.","A Tuesday evening on the Kampot River, Cambodia."],
+["Same sunset, question","Sunrise or sunset? Wrong answers only.","Reuse the Sunrise or Sunset timelapse. Questions get comments.","Sunrise or sunset over the Kampot River, Cambodia? You decide."],
+["Email edit, round 2","Me ignoring Slack like...","Reuse your \"How your email finds me\" edit. Same fast clips, new opener caption.","Swapping emails for kayaks and mountains in Kampot, Cambodia."],
+["Email edit, round 3","When the boss says take a long weekend.","Reuse the \"How your email finds me\" clips in a new order. New caption, new sound.","A long weekend in Kampot, Cambodia: river, mountains and nights out."],
+["Kampot in 10 seconds, part 2","Kampot in 10 seconds (part 2).","Reuse your \"Kampot in 10 seconds\" clips, shuffled. Call it part 2.","More of Kampot, Cambodia, in 10 seconds."],
+["Day in the life, weekend version","Weekend in Kampot.","Reuse your \"Day in the life\" clips. New caption for the weekend crowd.","A weekend in Kampot, Cambodia, from breakfast to bedtime."],
+["Day in the life, solo version","Came alone. Day 3.","Reuse the \"Day in the life\" clips again. Solo traveller caption.","Solo travel in Kampot, Cambodia: day three."],
+["Kayak, new caption","Therapy, but cheaper.","Reuse your Kayak POV clip. New caption, new sound.","Kayaking on the Kampot River, Cambodia. The best reset there is."],
+["Kayak, commute joke","My commute this week.","Reuse the Kayak POV clip again with a work-from-anywhere caption.","A kayak commute on the Kampot River, Cambodia."],
+["Food montage, new caption","Most underrated food town in Cambodia?","Reuse the \"Everything I ate\" montage. New caption as a question.","Is Kampot the most underrated food town in Cambodia?"],
+["Night montage, rate it","Rate this night out of 10.","Reuse the Night montage. New caption, new sound.","A night out in Kampot, Cambodia, rated."],
+["Adventure montage, weekend plan","Free this weekend? Do this.","Reuse the Adventure montage with a weekend caption.","Weekend plans in Kampot, Cambodia: Bokor, waterfalls, pepper farms and caves."],
+["Domestic remix (Khmer)","Weekend sorted.","Any river and night clips you already have. Post the caption in Khmer.","Weekend getaway from Phnom Penh to Kampot, Cambodia."],
+["Bring your squad (Khmer)","Tag your Kampot crew.","Cambodian friend group by the river at sunset. Post the caption in Khmer.","Bring your friends to Kampot, Cambodia, for a weekend by the river."],
+["Why travel solo?","Came solo. Made 10 friends.","Ask a solo traveller one question. Under 20 seconds.","Solo travel in Cambodia: why Kampot makes it easy to meet people."],
+["Met 2 days ago","Met 2 days ago. Besties now.","Film a group who just met. Ask how long they've known each other.","Strangers to friends in two days in Kampot, Cambodia."],
+["Best moment so far","Best bit? Go.","Ask someone on their last day for their best Kampot moment.","Best moments from a stay in Kampot, Cambodia."],
+["Kampot out of 10","Kampot out of 10?","Quick-fire scores, one second each.","Travellers rate Kampot, Cambodia, out of 10."],
+["Weekend from Phnom Penh (Khmer)","Weekend sorted.","Film a Cambodian group arriving for the weekend. Post the caption in Khmer.","A weekend trip from Phnom Penh to Kampot, Cambodia."],
+["Friday in PP, Saturday in Kampot","Friday in PP. Saturday in Kampot.","Film a group of PP expats or teachers by the river.","Friday in Phnom Penh, Saturday by the river in Kampot, Cambodia."],
+["Hidden talent","Didn't see that coming.","Ask at the meet up who has a hidden talent. Film it.","Hidden talents at the meet up in Kampot, Cambodia."],
+["Packing hack","Packing hack you need.","Ask someone for one packing hack. Film them showing it.","A packing hack for backpacking Cambodia, shared in Kampot."],
+["Booked 1 night, stayed 5","Booked 1 night. Stayed 5.","Film someone by the river, caption on screen. Trending sound.","Why one night in Kampot, Cambodia, is never enough."],
+["Ask a local","Ask a local: best spot in Kampot?","Ask a team member for their favourite spot in Kampot, one sentence.","A local's favourite spot in Kampot, Cambodia."],
+["Meet the boat driver","Captain knows best.","Film him at the helm. Ask for his favourite stretch of river.","Meet our boat captain on the Kampot River, Cambodia."],
+["Secret sunset spot","The sunset spot only locals know.","Ask a team member to take you to their sunset spot. Film the reveal.","A local sunset spot in Kampot, Cambodia."],
+["Can't-miss tip","Don't leave Kampot without this.","A team member names one thing you can't miss. Cut to a clip of it.","The one thing not to miss in Kampot, Cambodia."],
+["Staff pick","Order this.","3 team members each hold up their favourite dish or drink.","What to order in Kampot, Cambodia, according to the team."],
+["Bartenders' order","What bartenders actually drink.","Ask each bartender their go-to drink. Cut together.","What bartenders drink in Kampot, Cambodia."],
+["Team vs guests","Team vs guests. Who won?","Beer pong or cards, team against guests. Film the winning moment.","Team vs guests game night in Kampot, Cambodia."],
+["Old bridge at sunset","Kampot's golden hour.","From the riverbank, film the old bridge as the sun drops.","Kampot's old bridge at sunset, Cambodia."],
+["Night market walk","Night market run.","Walk through the night market in one take.","Kampot night market, Cambodia: street food and local stalls."],
+["Old town shophouses","Kampot old town.","Slow walking shot past the old French shophouses.","The French colonial shophouses of Kampot old town, Cambodia."],
+["Into town","Town's closer than you think.","Film the tuk-tuk ride from the river into town. Speed it up.","Tuk-tuk ride from the river into Kampot town, Cambodia."],
+["Coffee in town","Coffee stop.","Visit one local cafe. Film the cup, then the street.","Coffee in Kampot old town, Cambodia."],
+["Cycling River Road","Best way to see Kampot.","Film from a bike along River Road, phone clipped or one hand.","Cycling River Road in Kampot, Cambodia."],
+["Weekly photo dump","This week in Kampot.","10 best shots of the week as a carousel, every Sunday.","This week in Kampot, Cambodia: river, food, adventures and nights out."],
+["Reply to a comment","You asked. We answered.","Pick a question from TikTok or IG comments. Film the answer.","Your questions about Kampot, Cambodia, answered."],
+["10am vs 10pm","10am vs 10pm.","Same spot, morning and night, side by side.","Kampot, Cambodia, at 10am and at 10pm."],
+["Out of office: ON","Out of office: ON.","Film the laptop screen as someone types \"Out of office\". Hard cut to a kayak pushing off.","Out of office in Kampot, Cambodia. Kayak instead of inbox."],
+["Rate my office","Rate my office.","Score each work spot: cafe, deck, riverside table. 2 seconds each.","Remote work spots in Kampot, Cambodia, rated."],
+["Telling my mum I'm working","Me telling my mum I'm working hard.","Laptop open for 1 second, then fast clips of adventure and nights out.","Working remotely from Kampot, Cambodia. Mostly."],
+["Tell me you're in Kampot","Tell me you're in Kampot without telling me.","4 clips: pepper, durian roundabout, Bokor, the river.","Pepper, durians, Bokor and the river: only in Kampot, Cambodia."],
+["The group chat","The group chat when I said Kampot.","Text bubbles on screen over fast adventure clips.","When you tell the group chat you're going to Kampot, Cambodia."],
+["Day 1 vs Day 5","Day 1 vs Day 5.","Same person, same spot, side by side.","Day one vs day five in Kampot, Cambodia."],
+["Pack with me","Packing for Kampot.","Speed up packing a bag, end on the bag hitting the bed.","Packing for a trip to Kampot, Cambodia."],
+["PP traffic vs this (Khmer)","Phnom Penh traffic vs this.","PP traffic clip, hard cut to the river. Post the caption in Khmer.","Swap Phnom Penh traffic for the river in Kampot, Cambodia."],
+["Everything I ate","Everything I ate in Kampot.","Stitch your Food & Drink clips into one fast montage.","Everything worth eating in Kampot, Cambodia."],
+["Night montage","Kampot at night. Nobody warned me.","Stitch your Nights clips into one fast edit.","Nightlife by the river in Kampot, Cambodia."],
+["Adventure montage","3 days. Zero regrets.","Stitch your Adventure clips: Bokor, waterfall, pepper farm, caves.","Three days of adventure in Kampot, Cambodia: Bokor, waterfalls, pepper farms and caves."],
+["Weekend starts here (Khmer)","Your weekend starts here.","Group leaving PP, end at the river. Post the caption in Khmer.","Your weekend trip from Phnom Penh to Kampot, Cambodia, starts here."],
+["Where are you from?","So many countries. One river.","Ask 5 people, one sentence each. Cut fast.","Travellers from around the world on the Kampot River, Cambodia."],
+["One Kampot tip","Save this for your trip.","5 people, one tip each. Fast cuts.","Kampot travel tips from people who've just been, Cambodia."],
+["A day as a VIG","Is this even a job?","Your own day in 10 clips of 1 second each.","A day working at our riverside stay in Kampot, Cambodia."],
+["Team does the trend","We tried the trend.","Team does whatever dance or trend is going, by the river.","Our Kampot team tries the trend, Cambodia."],
+["3 street snacks","Street snacks, ranked.","3 street snacks, a bite of each, score on screen.","Kampot street food, ranked. Cambodia."],
+["Rainy day","Raining? Do this.","3 things to do when it rains, 2 seconds each.","Things to do in Kampot, Cambodia, when it rains."],
+["Firefly boat","Fireflies. Trust us.","Night mode, phone steady, film the river after dark.","Firefly boat trip on the Kampot River at night, Cambodia."],
+["Things I wish I knew","Save this before Kampot.","5 tips as text over clips you already have.","Things to know before visiting Kampot, Cambodia."],
+["Get ready with me","Get ready with me: river night.","Someone gets ready, ends walking into the bar.","Getting ready for a night by the river in Kampot, Cambodia."],
+["Rate my stay","Rating my stay in 30 seconds.","Walk and talk through the stay, score each spot.","Rating a riverside stay in Kampot, Cambodia."],
+["Things that just make sense","Things that just make sense in Kampot.","List on screen, one quick clip per item.","Things that just make sense in Kampot, Cambodia."],
+["How your email finds me","How your email finds me...","Open on 2 seconds of a laptop with the river sunset behind it. Then 6 to 8 one-second clips: kayak, Bokor, waterfall, bar, pepper farm.","Working from anywhere: a week of adventure in Kampot, Cambodia."],
+["9 to 5 vs 5 to 9","My 9 to 5 vs my 5 to 9.","Laptop and coffee for the first half, sunset beers and the bar for the second.","Laptop by day, river and nightlife by night in Kampot, Cambodia."],
+["Didn't expect this","Didn't expect this from Kampot.","List on screen over river, food and adventure clips.","What surprised us about Kampot, Cambodia."],
+["Bucket list","Bucket list: ticked.","Checklist on screen, tick each item as its clip plays.","Kampot bucket list: Bokor, pepper farms, kayaking and the river."],
+["Kampot tier list","Kampot tier list.","Rank 5 spots around Kampot, S tier to C tier, 2 seconds each.","The best spots in Kampot, Cambodia, ranked."],
+["Best of the month","Kampot this month.","Your 10 best clips of the month, cut to a trending sound. Every month.","The best of Kampot, Cambodia, this month."],
+["Day in the life","A day in Kampot.","8 clips, 2 seconds each, from breakfast to bedtime.","A day in Kampot, Cambodia, from breakfast to bedtime."],
+["Kampot in 10 seconds","Kampot in 10 seconds.","10 one-second clips from around town. Cut to the beat.","Kampot, Cambodia, in 10 seconds."],
+["What's on today","Pick your adventure.","Morning photo of today's trips with departure times.","Day trips from Kampot, Cambodia: Bokor, waterfalls, pepper farms and more."],
+["Road up Bokor","Up we go.","Film the road winding up Bokor from the passenger seat.","The winding road up Bokor Mountain, Kampot, Cambodia."],
+["Bokor summit","Above the clouds.","Pan across the view from the top. Hold 3 seconds at the end.","The view from the top of Bokor Mountain, Kampot, Cambodia."],
+["Waterfall jump-in","Jump in.","Slow-mo of someone stepping into the waterfall pool.","Waterfall swim near Kampot, Cambodia."],
+["Pepper farm tasting","Face says it all.","Film someone trying fresh pepper. Catch the reaction.","Tasting fresh pepper at a Kampot pepper farm, Cambodia."],
+["Cooking class final plate","Chef for a day.","Film the group holding up what they cooked.","Cooking class in Kampot, Cambodia."],
+["Tuk-tuk singalong","Tuk-tuk karaoke.","Film the group singing on the ride back.","Tuk-tuk karaoke on the way back from a Kampot day trip."],
+["Two wheels through the countryside","Two wheels, zero plans.","Film from the back of a moto on the country roads, phone held tight. Helmets on.","Motorbike ride through the Kampot countryside, Cambodia."],
+["River boat at golden hour","Golden hour, river edition.","Film from the front of a river boat as the sun drops.","Golden hour boat trip on the Kampot River, Cambodia."],
+["Bokor's abandoned buildings","Spooky? A bit.","Walk slowly into the old church or palace ruins, one take.","Exploring the abandoned buildings on Bokor Mountain, Kampot, Cambodia."],
+["Salt fields at golden hour","Where the salt comes from.","Wide shot of the salt fields and reflections.","The Kampot salt fields at golden hour, Cambodia."],
+["Kep crab market","Fresh from the sea.","Film crabs pulled from the water in baskets.","The Kep crab market near Kampot, Cambodia."],
+["Caves by torchlight","Into the cave.","Phone torch on. Film from the dark out toward the light.","Exploring the caves near Kampot, Cambodia."],
+["Climb to the top","Made it.","Film the climber reaching the top, then turn to the view.","Climbing near Kampot, Cambodia."],
+["Day trip recap","Swipe for the best day.","6 best photos from one day trip as a carousel.","A day trip from Kampot, Cambodia, in 6 photos."],
+["DJ set from behind","Turn it up.","10 seconds from behind the DJ facing the crowd.","DJ night by the river in Kampot, Cambodia."],
+["First ice bath","First ice bath. Thoughts?","Film someone's face as they get in. Reaction is everything.","Ice bath by the river in Kampot, Cambodia."],
+["Sauna to ice bath","Hot. Cold. Repeat.","Two clips: steam door, then the plunge.","Sauna and ice bath recovery in Kampot, Cambodia."],
+["Pool first dip","First one in.","Slow-mo of someone jumping in.","Riverside pool in Kampot, Cambodia."],
+["Morning gym session","Gym with a view.","Someone working out, 3 clips.","Riverside gym in Kampot, Cambodia."],
+["Wellness montage","Reset button.","Stitch your Wellness clips into one edit.","Wellness and recovery by the river in Kampot, Cambodia."],
+["Arriving by train","Took the slow train. Worth it.","Film stepping off the PP train, then the ride to the river.","Taking the train from Phnom Penh to Kampot, Cambodia."],
+["Day pass","Not staying? Come for the day.","Caption on screen over pool and gym clips.","Pool, gym and the river for the day in Kampot, Cambodia."],
+["Recovery day","Recovery day, Kampot style.","4 clips: sauna, ice bath, coffee, river.","A recovery day in Kampot, Cambodia: sauna, ice bath, coffee and river."]
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const caption=i=>IDEAS[i][3]+"\n\n"+SIGN;
+
+let done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem("kampotDone")||"[]").filter(n=>Number.isInteger(n)&&n>=0&&n<IDEAS.length));}catch(e){}
+const saveDone=()=>{try{localStorage.setItem("kampotDone",JSON.stringify([...done]));}catch(e){}};
+
+const ideaCard=(i,isDone)=>{const r=IDEAS[i],n=i+1;return `<div class="card${isDone?" done":""}"><div class="top"><span class="tag">${isDone?"Done":"Idea "+n+" of "+IDEAS.length}</span><h2 class="d">${esc(r[0])}</h2></div><div class="body"><div><p class="lbl">On-screen text</p><div class="screen d">${esc(r[1])}</div></div><div><p class="lbl">How to shoot it</p><p class="how">${esc(r[2])}</p></div><div><p class="lbl">Post caption</p><div class="cap">${esc(r[3])}<span class="sig">+ Mad Monkey Kampot 📍 #Kampot #Travel #Cambodia #ALLIN Book in bio</span></div></div><div class="acts"><button class="tick" type="button" data-t="${i}">${isDone?"Undo":"Done"}</button><button class="copy" type="button" data-i="${i}">Copy caption</button></div></div></div>`;};
+
+let slides=[],jumps=[];
+const deck=document.getElementById("deck");
+const jump=document.getElementById("jump");
+const count=document.getElementById("count");
+const build=()=>{
+  slides=[];jumps=[];
+  slides.push(`<div class="card cover"><div class="top"><span class="tag">Mad Monkey Kampot</span><h1 class="d">Have you seen Kampot?</h1><p class="sub">${IDEAS.length} ideas to shoot on an iPhone. ${done.size} done. Swipe to start.</p></div></div>`);
+  jumps.push(["The brief",0]);
+  BRIEF.forEach((b,k)=>slides.push(`<div class="card"><div class="top"><span class="tag">Brief ${k+1} of ${BRIEF.length}</span><h2 class="d">${esc(b.t)}</h2></div><div class="body">${b.h}</div></div>`));
+  let last=-1;
+  IDEAS.forEach((r,i)=>{
+    if(done.has(i))return;
+    const n=i+1;let s=0;SECTIONS.forEach((S,k)=>{if(S.from<=n)s=k;});
+    if(s!==last){const S=SECTIONS[s];jumps.push([S.t,slides.length]);slides.push(`<div class="card sec"><div class="top"><span class="tag">Ideas ${S.from} onwards</span><h2 class="d">${esc(S.t)}</h2><p>${esc(S.p)}</p></div></div>`);last=s;}
+    slides.push(ideaCard(i,false));
+  });
+  if(done.size===IDEAS.length)slides.push(`<div class="card sec"><div class="top"><span class="tag">All ${IDEAS.length} ideas</span><h2 class="d">Every idea done</h2><p>Now remix them: same clips, new captions.</p></div></div>`);
+  if(done.size){
+    jumps.push(["Done ("+done.size+")",slides.length]);
+    slides.push(`<div class="card sec"><div class="top"><span class="tag">${done.size} ticked off</span><h2 class="d">Done</h2><p>Ideas you've posted live back here. Reuse them with a new caption and sound.</p></div></div>`);
+    [...done].sort((a,b)=>a-b).forEach(i=>slides.push(ideaCard(i,true)));
+  }
+  deck.innerHTML=slides.map(h=>`<section class="slot">${h}</section>`).join("");
+  jump.innerHTML=jumps.map(([t,i])=>`<option value="${i}">${esc(t)}</option>`).join("");
+};
+build();
+const cur=()=>Math.round(deck.scrollLeft/Math.max(1,deck.clientWidth));
+const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth});};
+const upd=()=>{const i=cur();count.textContent=(i+1)+" / "+slides.length;let v=jumps[0][1];for(const[,j] of jumps){if(j<=i)v=j;}jump.value=String(v);try{localStorage.setItem("kampotDeckPos",String(i));}catch(e){}};
+let t;deck.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(upd,80);},{passive:true});
+jump.addEventListener("change",()=>go(+jump.value));
+document.getElementById("prev").addEventListener("click",()=>go(cur()-1));
+document.getElementById("next").addEventListener("click",()=>go(cur()+1));
+document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT")return;if(e.key==="ArrowRight"){e.preventDefault();go(cur()+1);}if(e.key==="ArrowLeft"){e.preventDefault();go(cur()-1);}});
+deck.addEventListener("click",async e=>{
+  const tk=e.target.closest(".tick");
+  if(tk){const i=+tk.dataset.t,pos=cur();if(done.has(i))done.delete(i);else done.add(i);saveDone();build();deck.style.scrollBehavior="auto";go(pos);deck.style.scrollBehavior="";upd();return;}
+  const b=e.target.closest(".copy");if(!b)return;
+  const txt=caption(+b.dataset.i);
+  let ok=false;try{await navigator.clipboard.writeText(txt);ok=true;}catch(err){}
+  if(!ok){const c=b.closest(".body").querySelector(".cap");const r=document.createRange();r.selectNodeContents(c);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);}
+  b.textContent=ok?"Copied":"Selected, copy it";b.classList.add("ok");setTimeout(()=>{b.textContent="Copy caption";b.classList.remove("ok");},1800);
+});
+window.addEventListener("resize",()=>{const i=cur();requestAnimationFrame(()=>go(i));});
+let start=0;try{start=+localStorage.getItem("kampotDeckPos")||0;}catch(e){}
+if(start){deck.style.scrollBehavior="auto";go(start);deck.style.scrollBehavior="";}
+upd();
+}
+</script>
+</body>
+</html>
